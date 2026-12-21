@@ -83,11 +83,11 @@ Build a reproducible **Predictive Maintenance** pipeline that predicts whether i
 ## Proof & Visual Verification
 
 ### 1. Kubernetes Cluster, Image Load & Running Pod
-![Kubernetes Pods and Rollout](docs/kubernetes-pods.png)
+![Kubernetes Pods and Rollout](docs/kunernetes-pods.png)
 - Verified `pdm-api-24h` rollout and pod status on `kind-pdm-cluster`.
 
 ### 2. Live API Verification (`/health` & `/predict`)
-![API Verification Output](docs/kubernetes-deployment.png)
+![API Verification Output](docs/kurbernetes%20deployment.png)
 - Verified `/health` returns `ok` and `/predict` returns `fail_prob_24h` and `alert_24h`.
 
 ---
