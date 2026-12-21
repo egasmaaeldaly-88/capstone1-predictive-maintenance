@@ -7,7 +7,7 @@ from xgboost import XGBClassifier
 DATA_PATH = Path("data/features_pdm.parquet")
 ARTIFACT_PATH = Path("models/xgb_pdm_24h.bin")
 
-# عدّلي التاريخين دول حسب مدى التواريخ الفعلي في ملف features_pdm.parquet
+# Adjust these cutoffs to match the actual datetime range of features_pdm.parquet
 TRAIN_END_DATE = pd.Timestamp("2015-08-01 00:00:00")
 VAL_END_DATE = pd.Timestamp("2015-10-01 00:00:00")
 
