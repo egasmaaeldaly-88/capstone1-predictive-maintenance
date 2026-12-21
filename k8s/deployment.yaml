@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pdm-api-24h
+  labels:
+    app: pdm-api-24h
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pdm-api-24h
+  template:
+    metadata:
+      labels:
+        app: pdm-api-24h
+    spec:
+      containers:
+        - name: pdm-api
+          image: pdm-api:24h
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
