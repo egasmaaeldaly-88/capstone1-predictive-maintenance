@@ -1,4 +1,5 @@
-﻿import pickle
+import os
+import pickle
 from pathlib import Path
 from typing import Any
 import pandas as pd
@@ -6,6 +7,7 @@ from fastapi import FastAPI
 from pydantic import BaseModel, ConfigDict
 
 ARTIFACT_PATH = Path("models/xgb_pdm_24h.bin")
+ALERT_THRESHOLD = float(os.getenv("ALERT_THRESHOLD", "0.5"))
 
 with ARTIFACT_PATH.open("rb") as f:
     bundle: dict[str, Any] = pickle.load(f)
@@ -43,5 +45,6 @@ def predict(payload: TelemetryPayload) -> dict[str, Any]:
 
     return {
         "fail_prob_24h": round(prob, 4),
-        "alert_24h": prob >= 0.5,
+        "alert_24h": bool(prob >= ALERT_THRESHOLD),
+        "threshold_used": ALERT_THRESHOLD,
     }
